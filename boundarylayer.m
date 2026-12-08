@@ -2,7 +2,7 @@
 % Complete determination of the upstream hypersonic boundary layer for
 % arbitrary n, Pr, gamma, and freestream conditions:
 %   Keller-box solve -> lambda, delta0, script-L, Mbar, M0(eta)
-%   -> g_w, Re0, chi, S, S*L, alpha*, R  (free stream of Dong & Zhao 2021, as in the revised paper)
+%   -> g_w, Re0, chi, S, S*L, alpha*, R  (free stream of Dong & Zhao 2021)
 %
 % Requires: pack, unpack, residual_vec, numeric_jacobian, solve_kellerbox
 
