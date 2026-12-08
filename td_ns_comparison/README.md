@@ -1,7 +1,7 @@
 # Triple deck against Navier–Stokes (section 4 of the paper)
 
 Data and scripts to reproduce the comparison of section 4 of *Wall temperature effects on hypersonic flow over
-axisymmetric corners* (revision 2): figures 10–12, table 2 and every number quoted in sections 4.2–4.4.
+axisymmetric corners*: figures 10–12, table 2 and every number quoted in sections 4.2–4.4.
 
 Free stream (Dong & Zhao 2021, *J. Fluid Mech.* 913, A22): M∞ = 5.92, T∞ = 48.69 K, Re_L = 6.04×10⁷ at the corner
 station (L* = 100 mm), γ = 1.4, Pr = 0.72, μ ∝ Tⁿ with n = 0.76 (theory and simulations alike).
