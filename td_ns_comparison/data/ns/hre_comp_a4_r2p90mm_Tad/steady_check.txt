@@ -1,0 +1,3 @@
+residual drop 3.07 decades, tail slope -2.853e-07 decades/step (-0.043 decades over the tail), tail scatter 0.03 decades
+wall change between the two passes: max |dp|/p = 1.01e-04, max |dCf|/max|Cf| = 3.66e-04, Cf zero crossings [91.503, 107.255] -> [91.503, 107.255]
+STEADY (residual plateau, wall converged)

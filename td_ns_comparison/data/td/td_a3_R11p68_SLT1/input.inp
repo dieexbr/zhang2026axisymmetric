@@ -1,0 +1,16 @@
+# td_a3_R11p68_SLT1: triple deck only (no NS twin): alpha = 3, R_TD = 11.68 (as hre_comp_a3_r2p90mm_Tad), S L of the T1 wall (-1.5907)
+# isolates the wall-cooling effect at fixed scaled radius (5 Dec 2026); in the NS-matched cooling sweep R_TD grows with cooling
+tol 5.0e-4
+dt 0.002
+max_iter 1000000000
+alpha 3.0
+R 0.5
+radius 11.68
+SL -1.5907
+imax 401
+jmax 51
+A 10.0
+B 10.0
+ymax 16
+surface_file results_surf.dat
+tecplot_file results.tec

@@ -1,0 +1,17 @@
+# hre_comp_a3_planar_Tad: triple deck matching the hamr case of the same name
+# theta = 2.7354 deg, r* = planar mm, T_w = 338.28 K; M = 5.92, T_inf = 48.69 K, Re_L = 6.04e7
+# planar case: radius 1e4 stands for R = infinity
+tol 5.0e-4
+dt 0.002
+max_iter 1000000000
+alpha 3.0
+R 0.5
+radius 10000.0
+SL -0.1383
+imax 401
+jmax 51
+A 10.0
+B 10.0
+ymax 16
+surface_file results_surf.dat
+tecplot_file results.tec

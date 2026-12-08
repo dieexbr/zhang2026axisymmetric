@@ -2,7 +2,7 @@
 % Complete determination of the upstream hypersonic boundary layer for
 % arbitrary n, Pr, gamma, and freestream conditions:
 %   Keller-box solve -> lambda, delta0, script-L, Mbar, M0(eta)
-%   -> g_w, Re0, chi, S, S*L, alpha, R
+%   -> g_w, Re0, chi, S, S*L, alpha*, R  (free stream of Dong & Zhao 2021, as in the revised paper)
 %
 % Requires: pack, unpack, residual_vec, numeric_jacobian, solve_kellerbox
 
@@ -71,35 +71,35 @@ subplot(1,3,3)
 plot(eta(2:end), Lscr_integrand, 'LineWidth', 1.3); grid on
 xlabel('\eta = Y'); ylabel('1/M_0^2 - 1'); title('script-L integrand')
 
-%% 3) Freestream nondimensionalization (Chuvakhov et al. 2021 example)
-Minf  = 6.0;
-T0inf = 600;    % K
-Tinf  = 73.2;   % K
-Lstar = 0.1;    % m
-ReL   = 1.08e5;
+%% 3) Freestream nondimensionalization (Dong & Zhao 2021, table 1 of the paper)
+Minf  = 5.92;
+Tinf  = 48.69;  % K
+T0inf = Tinf*(1 + (gamma-1)/2*Minf^2);   % 390 K
+Lstar = 0.1;    % m, corner station
+ReL   = 6.04e7; % (131820/Delta)^2, Delta = 16.95 (see td_ns_comparison/scripts/section2_parameters.py)
 
 hinf = 1.0/((gamma-1)*Minf^2);
 Re0  = ReL*hinf^n;
 chi  = Minf^2*Re0^(-0.5);
-fprintf('\nh_inf'' = %.5f, Re0 = %.5g, chi = %.4f\n', hinf, Re0, chi);
+fprintf('\nT0 = %.1f K, h_inf'' = %.5f, Re0 = %.5g, chi = %.4f\n', T0inf, hinf, Re0, chi);
 
-%% 4) Wall-cooling and geometric parameters, for an example wall temperature
-Tw_ex = 150;    % K
+%% 4) Wall-cooling and geometric parameters for the adiabatic wall (recovery factor Pr^1/2)
+Tw_ex = Tinf*(1 + sqrt(Pr)*(gamma-1)/2*Minf^2);   % 338.3 K
 gw_ex = (Tw_ex/Tinf)*hinf;
 S_ex  = (gamma-1)^(-0.5)*lambda^1.25*Minf^0.5*gw_ex^(-(n+0.5))*Re0^(-0.125);
 SL_ex = S_ex*Lscr;
-fprintf('Tw*=%.0fK -> g_w=%.4f, S=%.4f, S*L=%.4f\n', Tw_ex, gw_ex, S_ex, SL_ex);
+fprintf('Tw*=%.1fK -> g_w=%.4f, S=%.4f, S*L=%.4f\n', Tw_ex, gw_ex, S_ex, SL_ex);
 
-alpha_phys_deg = 15;
-alpha_scale = deg2rad(alpha_phys_deg)*lambda^(-0.5)*Re0^0.25;
-fprintf('alpha(15 deg) = %.4f\n', alpha_scale);
+alpha_scale = 3;                                   % scaled angle, eq. (2.26)
+alpha_phys_deg = rad2deg(alpha_scale*lambda^0.5*Re0^(-0.25));
+fprintf('alpha = %g -> alpha* = %.4f deg\n', alpha_scale, alpha_phys_deg);
 
-Rstar_phys = 1.53e-3;   % m
-Rprime = Rstar_phys/Lstar;
-Mexp_R = 1.5;
-denomR = (gamma-1)^0.5*lambda^(-1.25)*Minf^Mexp_R*gw_ex^(n+0.5)*Re0^(-0.375);
-R_scale = Rprime/denomR;
-fprintf('R(r*=1.53mm) = %.4f\n', R_scale);
+% scaled radius, eq. (2.27): R' = beta^-1 (interaction length) R, beta = (M^2-1)^1/2
+beta = sqrt(Minf^2 - 1);
+Lint = (gamma-1)^0.5*lambda^(-1.25)*Minf^1.5*gw_ex^(n+0.5)*Re0^(-0.375);   % interaction length / L*
+Rstar_phys = 2.90e-3;   % m
+R_scale = beta*(Rstar_phys/Lstar)/Lint;
+fprintf('interaction length = %.4f mm, R(r*=2.90 mm) = %.2f\n', 1e3*Lint*Lstar, R_scale);
 
 %% ===================== local functions =====================
 function Y = pack(F,S,Th,w)

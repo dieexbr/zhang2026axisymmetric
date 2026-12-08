@@ -1,0 +1,3 @@
+# added 1 Dec 2026: expansion radius sweep (alpha = -12, R = 6, 8, 10) and its references; run after priority 1
+hre_ref_r8p70mm_Tad
+hre_ref_r11p60mm_Tad

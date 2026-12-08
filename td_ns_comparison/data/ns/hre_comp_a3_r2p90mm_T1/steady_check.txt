@@ -1,0 +1,3 @@
+residual drop 2.50 decades, tail slope -3.000e-07 decades/step (-0.038 decades over the tail), tail scatter 0.15 decades
+wall change between the two passes: max |dp|/p = 2.42e-03, max |dCf|/max|Cf| = 2.53e-02, Cf zero crossings [98.994, 100.947] -> [98.994, 100.955]
+NOT STEADY (stalled or oscillating residual, or wall still changing)

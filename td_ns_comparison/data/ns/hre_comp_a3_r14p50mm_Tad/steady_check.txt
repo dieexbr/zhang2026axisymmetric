@@ -1,0 +1,2 @@
+STEADY step=300000
+max |dp|/p=8.250e-04; max |dCf|/max|Cf|=7.475e-03; Cf zero crossings [93.4150687, 106.729344] -> [93.4150687, 106.729344]

@@ -1,0 +1,17 @@
+# hre_comp_a4_r2p90mm_Tad: triple deck matching the hamr case of the same name
+# theta = 3.6472 deg, r* = 2.9002 mm, T_w = 338.28 K; M = 5.92, T_inf = 48.69 K, Re_L = 6.04e7
+# scaled radius R = beta r*/(triple-deck unit), beta = sqrt(M^2-1) = 5.84 (2 Dec 2026)
+tol 5.0e-4
+dt 0.002
+max_iter 1000000000
+alpha 4.0
+R 0.5
+radius 11.68
+SL -0.1383
+imax 401
+jmax 51
+A 10.0
+B 10.0
+ymax 16
+surface_file results_surf.dat
+tecplot_file results.tec
